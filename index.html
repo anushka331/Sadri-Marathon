@@ -1,174 +1,857 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sadri Marathon 2025 - Bib Finder</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        
-        .bib-number {
-            font-size: 4rem;
-            line-height: 1;
-            font-weight: 900;
-            color: #0d9488;
-            letter-spacing: -0.03em;
-        }
-        
-        @media (max-width: 640px) {
-            .bib-number {
-                font-size: 2.5rem;
-            }
-        }
-        
-        .search-input {
-            transition: all 0.2s ease;
-        }
-        
-        .search-input:focus {
-            outline: none;
-            border-color: #0d9488;
-            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
-        }
-        
-        .search-btn {
-            transition: all 0.2s ease;
-        }
-        
-        .search-btn:hover:not(:disabled) {
-            background-color: #0f766e;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
-        }
-        
-        .search-btn:active:not(:disabled) {
-            transform: translateY(0);
-        }
-        
-        .search-btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-        
-        .result-card {
-            transition: all 0.3s ease;
-        }
-        
-        .result-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-        }
-        
-        .fade-in {
-            animation: fadeIn 0.3s ease-out;
-        }
-        
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .spinner {
-            border: 3px solid #e5e7eb;
-            border-top: 3px solid #0d9488;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 0.7s linear infinite;
-        }
-        
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-    </style>
-</head>
-<body class="bg-gray-50 min-h-screen flex flex-col">
-    <!-- Header -->
-    <header class="bg-gradient-to-r from-teal-600 to-cyan-600 shadow-lg">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-white">Sadri Marathon 2025</h1>
-                    <p class="text-xs sm:text-sm text-teal-50 mt-0.5 sm:mt-1">Find Your Bib Number</p>
-                </div>
-                <div class="hidden sm:block text-right">
-                    <div class="text-xs text-teal-100 font-semibold uppercase tracking-wide">Event Date</div>
-                    <div class="text-base sm:text-lg font-bold text-white mt-1">Dec 28, 2025</div>
-                </div>
-            </div>
-        </div>
-    </header>
 
-    <!-- Main Content -->
-    <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <!-- Search Section -->
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 mb-6">
-            <div class="mb-4 sm:mb-5">
-                <h2 class="text-lg sm:text-xl font-bold text-gray-900 mb-1 sm:mb-2">Search Your Bib</h2>
-                <p class="text-xs sm:text-sm text-gray-600">Enter your 10-digit phone number or full name</p>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pune Junior Marathon 2026 | Find Your Bib</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --pink: #F50078;
+    --dark-pink: #D90068;
+    --light-pink: #FFF0F7;
+    --navy: #111A46;
+    --white: #FFFFFF;
+    --border: #FFD5E8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #FFF8FB;
+    color: var(--navy);
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+.main-header {
+    background: linear-gradient(115deg, #E90070, #FF4A9A);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(245, 0, 120, .18);
+}
+
+.main-header::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 35px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+    right: -80px;
+    top: -180px;
+}
+
+/* HEADER CONTENT - LEFT ALIGN */
+
+.header-content {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.brand-section {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.brand-logo {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    border-radius: 15px;
+    flex-shrink: 0;
+}
+
+.brand-text {
+    text-align: left;
+}
+
+.brand-text h1 {
+    font-size: clamp(19px, 3vw, 30px);
+    font-weight: 900;
+    color: white;
+    line-height: 1.25;
+}
+
+.brand-text p {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFE8F2;
+    margin-top: 6px;
+    letter-spacing: .5px;
+}
+
+.event-date {
+    text-align: right;
+    color: white;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.event-date span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #FFE2EF;
+    text-transform: uppercase;
+}
+
+.event-date h3 {
+    font-size: 21px;
+    font-weight: 900;
+    margin-top: 5px;
+}
+
+/* HERO SECTION */
+
+.hero-section {
+    position: relative;
+    padding: 55px 20px 75px;
+    background: linear-gradient(135deg, #FFF0F7 0%, #FFE0EF 50%, #FFF8FB 100%);
+    overflow: hidden;
+    text-align: center;
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: rgba(245,0,120,.07);
+    top: -110px;
+    left: -75px;
+}
+
+.hero-section::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(245,0,120,.06);
+    bottom: -100px;
+    right: -60px;
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: white;
+    color: var(--dark-pink);
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(245,0,120,.08);
+    margin-bottom: 20px;
+}
+
+.hero-content h2 {
+    font-size: clamp(30px, 5vw, 54px);
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.15;
+    letter-spacing: -2px;
+}
+
+.hero-content h2 span {
+    color: var(--pink);
+}
+
+.hero-content p {
+    font-size: 16px;
+    color: #666B7C;
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    max-width: 1050px;
+    margin: -30px auto 0;
+    padding: 0 20px 45px;
+    position: relative;
+    z-index: 2;
+}
+
+/* SEARCH PANEL */
+
+.search-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 15px 45px rgba(202,0,94,.12);
+}
+
+.search-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.search-title h2 {
+    font-size: 27px;
+    font-weight: 900;
+    color: var(--navy);
+}
+
+.search-title h2 span {
+    color: var(--pink);
+}
+
+.search-title p {
+    font-size: 14px;
+    color: #777D8C;
+    margin-top: 9px;
+}
+
+/* INPUT */
+
+.search-form {
+    display: flex;
+    gap: 14px;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 0;
+    height: 65px;
+    border: 2px solid #F0C6DA;
+    border-radius: 15px;
+    padding: 0 20px;
+    font-size: 16px;
+    color: var(--navy);
+    background: #FFFCFE;
+    transition: .25s;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--pink);
+    box-shadow: 0 0 0 4px rgba(245,0,120,.10);
+}
+
+.search-input::placeholder {
+    color: #A1A1AA;
+}
+
+/* BUTTON */
+
+.search-btn {
+    height: 65px;
+    padding: 0 35px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(110deg, #F50078, #D90068);
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(245,0,120,.23);
+    transition: .25s;
+}
+
+.search-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(245,0,120,.32);
+}
+
+.search-btn:active:not(:disabled) {
+    transform: scale(.98);
+}
+
+.search-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* SEARCH NOTE */
+
+.search-note {
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+    margin-top: 16px;
+}
+
+/* FEATURES */
+
+.features-section {
+    max-width: 1000px;
+    margin: 40px auto 0;
+}
+
+.features-heading {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.features-heading h2 {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--navy);
+}
+
+.features-heading p {
+    color: #858595;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 25px 15px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(245,0,120,.06);
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(245,0,120,.13);
+}
+
+.feature-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--light-pink);
+    color: var(--pink);
+}
+
+.feature-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.feature-card h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.feature-card p {
+    font-size: 12px;
+    color: #888;
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+/* RESULTS */
+
+#resultsContainer {
+    margin-top: 30px;
+}
+
+.bib-number {
+    font-size: 4rem;
+    line-height: 1;
+    font-weight: 900;
+    color: var(--pink) !important;
+    letter-spacing: -0.03em;
+}
+
+.result-card {
+    background: white;
+    border: 1px solid var(--border) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 25px rgba(245,0,120,.09);
+    transition: .3s;
+}
+
+.result-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(245,0,120,.15);
+}
+
+/* EXISTING TEAL CLASSES TO PINK */
+
+.bg-teal-600 {
+    background-color: var(--pink) !important;
+}
+
+.text-teal-400,
+.text-teal-700,
+.text-teal-900 {
+    color: var(--dark-pink) !important;
+}
+
+.bg-teal-50,
+.bg-teal-100 {
+    background-color: var(--light-pink) !important;
+}
+
+.border-teal-100,
+.border-teal-200 {
+    border-color: var(--border) !important;
+}
+
+/* ANIMATION */
+
+.fade-in {
+    animation: fadeIn .4s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SPINNER */
+
+.spinner {
+    border: 4px solid #FFE0EE;
+    border-top: 4px solid var(--pink);
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    animation: spin .7s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* FOOTER */
+
+.main-footer {
+    background: #17142C;
+    border-top: 4px solid var(--pink);
+    padding: 30px 15px;
+    text-align: center;
+    color: white;
+}
+
+.footer-title {
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.footer-text {
+    color: #C9C5D3;
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+.footer-copy {
+    color: #9995A5;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 640px) {
+
+    .header-content {
+        padding: 8px 10px;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .brand-section {
+        gap: 9px;
+    }
+
+    .brand-logo {
+        width: 60px;
+        height: 60px;
+    }
+
+    .brand-text h1 {
+        font-size: 16px;
+    }
+
+    .brand-text p {
+        font-size: 11px;
+    }
+
+    .event-date {
+        display: none;
+    }
+
+    .hero-section {
+        padding: 40px 15px 65px;
+    }
+
+    .hero-content h2 {
+        letter-spacing: -1px;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+    }
+
+    .main-content {
+        padding: 0 13px 30px;
+    }
+
+    .search-panel {
+        padding: 23px 17px;
+        border-radius: 19px;
+    }
+
+    .search-title h2 {
+        font-size: 23px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-input {
+        height: 58px;
+        font-size: 14px;
+    }
+
+    .search-btn {
+        height: 58px;
+        width: 100%;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .feature-card {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        gap: 15px;
+        padding: 17px;
+    }
+
+    .feature-icon {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+        margin: 0;
+        border-radius: 15px;
+    }
+
+    .feature-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .feature-card h3 {
+        font-size: 14px;
+    }
+
+    .feature-card p {
+        font-size: 11px;
+    }
+
+    .bib-number {
+        font-size: 2.5rem;
+    }
+}
+
+</style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+<!-- HEADER -->
+
+<header class="main-header">
+
+    <div class="header-content">
+
+        <div class="brand-section">
+
+            <img
+                src="assets/pune-junior-marathon-logo.png"
+                alt="Pune Junior Marathon Logo"
+                class="brand-logo"
+            >
+
+            <div class="brand-text">
+                <h1>Pune Junior Marathon 2026</h1>
+                <p>Find Your Bib Number</p>
             </div>
+
+        </div>
+
+        <div class="event-date hidden sm:block">
             
-            <div class="flex flex-col sm:flex-row gap-3">
-                <input 
-                    type="text" 
-                    id="searchInput" 
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <div class="hero-tag">
+            ✦ WELCOME RUNNERS ✦
+        </div>
+
+        <h2>
+            Ready, Set,<br>
+            <span>Find Your Bib!</span>
+        </h2>
+
+        <p>
+            Your marathon journey starts here.
+            Find your registration details and get ready to run!
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- MAIN -->
+
+<main class="flex-1">
+
+    <div class="main-content">
+
+        <!-- SEARCH PANEL -->
+
+        <section class="search-panel">
+
+            <div class="search-title">
+
+                <h2>
+                    Search Your <span>Bib</span>
+                </h2>
+
+                <p>
+                    Enter your registered mobile number or full name
+                </p>
+
+            </div>
+
+            <div class="search-form">
+
+                <input
+                    type="text"
+                    id="searchInput"
                     placeholder="e.g., 7338224842 or Rajesh Kumar"
-                    class="search-input flex-1 px-4 py-3 sm:py-3.5 border-2 border-gray-300 rounded-lg text-sm sm:text-base"
+                    class="search-input"
                     autocomplete="off"
                 >
-                <button id="searchBtn" class="search-btn bg-teal-600 text-white font-semibold py-3 sm:py-3.5 px-6 sm:px-8 rounded-lg whitespace-nowrap text-sm sm:text-base">
-                    Search
-                </button>
-            </div>
-        </div>
 
-        <!-- Results Section -->
+                <button
+                    id="searchBtn"
+                    class="search-btn"
+                >
+                    Search →
+                </button>
+
+            </div>
+
+            <p class="search-note">
+                🔒 Use the same mobile number used during registration.
+            </p>
+
+        </section>
+
+
+        <!-- RESULTS -->
+
         <div id="resultsContainer"></div>
 
-        <!-- Loading Spinner -->
-        <div id="loadingSpinner" class="hidden flex flex-col items-center justify-center py-12">
+
+        <!-- LOADING -->
+
+        <div
+            id="loadingSpinner"
+            class="hidden flex flex-col items-center justify-center py-12"
+        >
+
             <div class="spinner"></div>
-            <p class="text-sm text-gray-600 font-medium mt-3">Searching...</p>
-        </div>
-    </main>
 
-    <!-- Footer -->
-    <footer class="bg-gray-900 border-t border-gray-800 mt-auto">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-            <div class="text-center space-y-3">
-                <p class="text-sm sm:text-base font-semibold text-white">
-                    Sadri Marathon Team
-                </p>
-                <p class="text-xs sm:text-sm text-gray-400">
-                    Need a similar website for your event? Contact us for quick and reliable web solutions.
-                </p>
-                <p class="text-xs sm:text-sm text-gray-400">
-                    © 2025 All Rights Reserved to <a href="https://contact.abhiwebstudio.in" target="_blank" class="font-semibold text-teal-400 hover:text-teal-300 transition-colors">abhiwebstudio.in</a>
-                </p>
+            <p class="text-sm text-gray-600 font-medium mt-3">
+                Searching...
+            </p>
+
+        </div>
+
+
+        <!-- FEATURES -->
+
+        <section class="features-section">
+
+            <div class="features-heading">
+
+                <h2>Make Every Step Count!</h2>
+
+                <p>Your marathon experience begins with one search.</p>
+
             </div>
-        </div>
-    </footer>
 
-    <script src="script.js"></script>
+
+            <div class="features-grid">
+
+                <!-- FEATURE 1 -->
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="m16 16 5 5"/>
+                            <path d="M8 11h6"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div>
+                        <h3>Find Your Bib</h3>
+                        <p>Search easily using your name or mobile number.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- FEATURE 2 -->
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+
+                            <path d="M12 2v20"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div>
+                        <h3>Check Your Details</h3>
+                        <p>View your bib number and registration category.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- FEATURE 3 -->
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+
+                            <path d="M12 2l2.8 6.2 6.7.6-5 4.5 1.5 6.5-6-3.5-6 3.5 1.5-6.5-5-4.5 6.7-.6z"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div>
+                        <h3>Enjoy Your Marathon</h3>
+                        <p>Stay active, stay healthy and enjoy every step!</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="main-footer">
+
+    <p class="footer-title">
+        Pune Junior Marathon Team
+    </p>
+
+    <p class="footer-text">
+        Run Together. Grow Together. Stay Healthy.
+    </p>
+
+    <p class="footer-copy">
+        © 2026 Pune Junior Marathon. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<!-- EXISTING SCRIPT -->
+
+<script src="script.js"></script>
+
 </body>
 </html>
